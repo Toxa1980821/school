@@ -3,8 +3,10 @@ package ru.hogwarts.school.controller;
 import org.springframework.web.bind.annotation.*;
 import ru.hogwarts.school.model.Student;
 import ru.hogwarts.school.service.StudentService;
-
 import java.util.Collection;
+import ru.hogwarts.school.model.Faculty;
+import java.util.List;
+
 
 @RestController
 @RequestMapping("/student")
@@ -43,5 +45,15 @@ public class StudentController {
             return studentService.findByAge(age);
         }
         return studentService.getAllStudents();
+    }
+    @GetMapping("/age-between")
+    public List<Student> getByAgeBetween(@RequestParam int min,
+                                         @RequestParam int max) {
+        return studentService.getByAgeBetween(min, max);
+    }
+
+    @GetMapping("/{id}/faculty")
+    public Faculty getStudentFaculty(@PathVariable long id) {
+        return studentService.getFacultyByStudent(id);
     }
 }
