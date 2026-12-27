@@ -1,6 +1,8 @@
 package ru.hogwarts.school.controller;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import ru.hogwarts.school.model.Faculty;
 import ru.hogwarts.school.model.Student;
 import ru.hogwarts.school.service.FacultyService;
@@ -24,8 +26,13 @@ public class FacultyController {
 
     @GetMapping("/{id}")
     public Faculty getFaculty(@PathVariable long id) {
-        return facultyService.findFaculty(id);
+        Faculty faculty = facultyService.findFaculty(id);
+        if (faculty == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+        return faculty;
     }
+
 
     @PutMapping
     public Faculty updateFaculty(@RequestBody Faculty faculty) {
