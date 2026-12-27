@@ -1,5 +1,6 @@
 package ru.hogwarts.school.service;
 
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 import ru.hogwarts.school.model.Student;
 import ru.hogwarts.school.repository.StudentRepository;
@@ -48,5 +49,4 @@ public class StudentService {
                 .map(Student::getFaculty)
                 .orElse(null);
     }
-
 }

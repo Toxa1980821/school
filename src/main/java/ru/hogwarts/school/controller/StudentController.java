@@ -1,6 +1,9 @@
 package ru.hogwarts.school.controller;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import ru.hogwarts.school.model.Student;
 import ru.hogwarts.school.service.StudentService;
 import java.util.Collection;
@@ -24,12 +27,17 @@ public class StudentController {
     }
 
     @GetMapping("/{id}")
-    public Student getStudent(@PathVariable long id) {
-        return studentService.findStudent(id);
+    public ResponseEntity<Student> getStudent(@PathVariable long id) {
+        Student student = studentService.findStudent(id);
+        if (student == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+        return ResponseEntity.ok(student);
     }
 
     @PutMapping
     public Student updateStudent(@RequestBody Student student) {
+
         return studentService.editStudent(student);
     }
 
@@ -47,9 +55,8 @@ public class StudentController {
         return studentService.getAllStudents();
     }
     @GetMapping("/age-between")
-    public List<Student> getByAgeBetween(@RequestParam int min,
-                                         @RequestParam int max) {
-        return studentService.getByAgeBetween(min, max);
+    public List<Student> getByAgeBetween(@RequestParam int from, @RequestParam int to) {
+        return studentService.getByAgeBetween(from, to);
     }
 
     @GetMapping("/{id}/faculty")
